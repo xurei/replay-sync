@@ -38,7 +38,7 @@ class OverlaySelectStreamer extends React.Component {
     return streamerLogins
     .filter(login => {
       const streamerName = streamersObj[login];
-      const rpNameLowercase = streamerName.rp_name.toLowerCase();
+      const rpNameLowercase = (streamerName?.rp_name ?? "").toLowerCase();
       const searchValueLowercase = state.searchValue.toLowerCase();
       return (
         login.toLowerCase().indexOf(searchValueLowercase) !== -1
@@ -89,8 +89,8 @@ class OverlaySelectStreamer extends React.Component {
                       <img src={`https://protopotes-website.vercel.app/api/pic?u=${login}`} alt={login}/>
                     </div>
                     <div className="select-streamer__streamer-name">{login}</div>
-                    <div className="select-streamer__rp-name">{streamersObj[login].rp_name}</div>
-                    {(streamersObj[login].sub_only !== undefined && streamersObj[login].sub_only === true) &&
+                    <div className="select-streamer__rp-name">{(streamersObj[login]?.rp_name) ?? '???'}</div>
+                    {(streamersObj[login]?.sub_only !== undefined && streamersObj[login]?.sub_only === true) &&
                       <div className="select-streamer__sub-only">Sub Only</div>
                     }
                   </div>

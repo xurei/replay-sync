@@ -190,7 +190,7 @@ class PlayerViewUnstyled extends React.Component {
     const streamers = state.streamers.filter(streamer => streamer.visible).map(streamer => {
       return {
         streamerName: streamer.name,
-        rpName: props.streamersObj[streamer.name].rp_name,
+        rpName: (props.streamersObj[streamer.name]?.rp_name) ?? "???",
         video_id: findMatchingVOD(streamer.name, state.global_time),
         next_video_id: findNextVOD(streamer.name, state.global_time),
       }
