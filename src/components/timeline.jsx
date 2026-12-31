@@ -156,10 +156,6 @@ Timeline = Styled(Timeline)`
     padding: 0;
     font-size: 0.8em;
     
-    &.persisted {
-      background: ${props => props.config.colorPalette.timeline.persistedVideo};
-    }
-
     &.disabled {
       background: ${props => props.config.colorPalette.timeline.disabledVideo} !important;
     }
