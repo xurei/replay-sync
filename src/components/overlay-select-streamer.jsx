@@ -150,9 +150,9 @@ OverlaySelectStreamer = Styled(OverlaySelectStreamer)`
   
   .select-streamer__streamer {
     display: inline-block;
-    width: 150px;
-    height: 185px;
-    margin: 0 20px 32px 20px;
+    width: 140px;
+    height: 180px;
+    margin: 0 10px 16px 10px;
     padding: 20px 0;
     //background: #222;
     text-align: center;

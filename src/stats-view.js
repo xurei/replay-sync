@@ -17,10 +17,23 @@ class StatsView extends React.Component {
   render() {
     const props = this.props;
     console.log(props);
+  
+  // &.persisted {
+  //     background: ${props => props.config.colorPalette.timeline.persistedVideo};
+  //   }
+  //
+  // &.disabled {
+  //     background: ${props => props.config.colorPalette.timeline.disabledVideo} !important;
+  //   }
     
     return (
-      <StyledWrapper className={props.className}>
+      <div className={props.className}>
         <style>{style}</style>
+        <ul style={{display: 'inline-block', padding: 0, margin: 0}}>
+          <li style={{background: props.config.colorPalette.timeline.originalVideo}}>Original</li>
+          <li style={{background: props.config.colorPalette.timeline.persistedVideo}}>Persisted</li>
+          <li style={{background: props.config.colorPalette.timeline.confirmedVideo}}>Confirmed</li>
+        </ul>
         <MultiTimelines
           config={props.config}
           streamersObj={props.streamersObj}
@@ -29,13 +42,13 @@ class StatsView extends React.Component {
           streamers={Object.keys(metaByStreamer).map(streamer => ({ name: streamer, visible: true }))}
           statsMode
         />
-      </StyledWrapper>
+      </div>
     );
   }
 }
 
 //language=SCSS
-const StyledWrapper = Styled.div`
+StatsView = Styled(StatsView)`
 & {
   padding: 20px;
   overflow: scroll;
@@ -53,6 +66,24 @@ const StyledWrapper = Styled.div`
     text-align: center;
     width: 6.6666%;
     padding: 6px 0 4px 0;
+  }
+  
+  .stats-mode .timeline__vod-block {
+    &.persisted.confirmed {
+      background: ${props => props.config.colorPalette.timeline.confirmedVideo};
+    }
+    
+    &.persisted.error {
+      background: ${props => props.config.colorPalette.timeline.erroneousVideo};
+    }
+    
+    &.original {
+      background: ${props => props.config.colorPalette.timeline.originalVideo};
+    }
+    
+    &.persisted {
+      background: ${props => props.config.colorPalette.timeline.persistedVideo};
+    }
   }
 }
 `;

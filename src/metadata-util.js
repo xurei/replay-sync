@@ -27,7 +27,7 @@ export function prepareMetadata(allmeta) {
     Object.entries(streamerMeta).forEach(entry => {
       entry[1].created_ts ??= (new Date(entry[1].created_at).getTime());
     });
-    console.log(streamerMeta);
+    //console.log(streamerMeta);
     //debugger;
     
     Object.values(streamerMeta).forEach(vodMeta => {
@@ -47,7 +47,7 @@ export function prepareMetadata(allmeta) {
         persistedDetailed += permanent_ids?.length;
 
         permanent_ids.forEach((permanentVod, index) => {
-          console.log(streamer, index, permanentVod);
+          //console.log(streamer, index, permanentVod);
           const persistedVodMeta = { ...vodMeta };
           persistedVodMeta.id = `${persistedVodMeta.id}-${index + 1}`;
           const delayCreated = permanentVod.created_delay || 0;
